@@ -1,0 +1,286 @@
+/* Aditya Singh, portfolio. Plain CSS, no build step. */
+
+:root {
+  --paper: #fbfaf7;
+  --card: #ffffff;
+  --ink: #1b1d21;
+  --muted: #5d6269;
+  --line: #e5e2da;
+  --accent: #243a4d;
+  --accent-soft: #eef1f3;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 10;
+}
+.skip:focus { left: 12px; top: 12px; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding: 84px 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2.3rem, 6vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.lede {
+  margin: 0 0 16px;
+  font-size: clamp(1.08rem, 2.4vw, 1.3rem);
+  line-height: 1.5;
+  max-width: 42ch;
+}
+
+.lanes {
+  margin: 0 0 30px;
+  max-width: 60ch;
+  color: var(--muted);
+}
+.lanes strong { color: var(--ink); font-weight: 600; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.btn:hover { border-color: #c9c4b8; }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fbfaf7;
+}
+.btn.primary:hover { background: #1b2c3b; }
+
+.resumes {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.resumes span { margin-right: 6px; }
+.resumes a { margin-right: 14px; white-space: nowrap; }
+
+/* ---------- sections ---------- */
+
+.section {
+  padding: 60px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.4rem, 3.4vw, 1.75rem);
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.section-sub {
+  margin: 0 0 34px;
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+/* ---------- project cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--line);
+  background: var(--accent-soft);
+}
+
+.card-body {
+  padding: 22px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card p { margin: 0; }
+
+.card .what { color: var(--ink); }
+
+.card .why {
+  color: var(--muted);
+  font-size: 0.96rem;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+
+.card .tech {
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.card-links {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.95rem;
+}
+.card-links a { font-weight: 500; }
+
+/* ---------- how I work ---------- */
+
+.notes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+}
+
+.note h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+/* ---------- contact ---------- */
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-list span {
+  min-width: 90px;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer {
+  padding-top: 32px;
+  padding-bottom: 56px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.footer p { margin: 0; }
+
+/* ---------- desktop ---------- */
+
+@media (min-width: 760px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { padding: 104px 0 68px; }
+  .section { padding: 72px 24px; }
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; }
+  .contact-list li { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14161a;
+    --card: #1a1d22;
+    --ink: #ecebe7;
+    --muted: #a2a6ad;
+    --line: #2b2f36;
+    --accent: #c9d6e2;
+    --accent-soft: #1f2329;
+  }
+  .btn.primary { background: var(--accent); color: #14161a; border-color: var(--accent); }
+  .btn.primary:hover { background: #dde6ee; }
+  .card img { border-bottom-color: var(--line); }
+}

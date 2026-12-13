@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Apply, before and after: a teardown prototype</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Independent teardown &middot; clickable prototype</p>
+    <h1>Easy Apply, before and after</h1>
+    <p class="sub">Six moments of the application flow. The current flow is on the left, the proposed redesign on the right. Move with the buttons, the dots, or the arrow keys.</p>
+    <p class="disclaimer">Not affiliated with, endorsed by, or invited by LinkedIn. This is a re-creation drawn from my own use of the flow, not a screenshot, and it is not LinkedIn's visual design. Postings, names and numbers inside the screens are mock data for the demo.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls">
+    <button id="prev" class="nav" type="button" aria-label="Previous moment">&larr; Previous</button>
+    <div id="dots" class="dots" role="tablist" aria-label="Moments"></div>
+    <button id="next" class="nav" type="button" aria-label="Next moment">Next &rarr;</button>
+    <button id="restart" class="nav ghost" type="button">Restart</button>
+  </div>
+
+  <div class="stage">
+    <section class="pane pane-before" aria-label="Current flow">
+      <div class="pane-head">
+        <span class="badge badge-before">Current</span>
+        <span class="pane-step" id="before-step"></span>
+      </div>
+      <div class="phone" id="before-body"></div>
+    </section>
+
+    <section class="pane pane-after" aria-label="Proposed flow">
+      <div class="pane-head">
+        <span class="badge badge-after">Proposed</span>
+        <span class="pane-step" id="after-step"></span>
+      </div>
+      <div class="phone" id="after-body"></div>
+    </section>
+  </div>
+
+  <p class="caption" id="caption"></p>
+</main>
+
+<footer class="wrap foot">
+  <p>Part of <a href="https://github.com/adxtya-codes/adxtya-easyapply-teardown">adxtya-easyapply-teardown</a>. Plain HTML, CSS and JS. Run it with <code>python3 -m http.server</code> in this folder.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
